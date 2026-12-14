@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.lkss.sbproject.exceptions.AccountNotFoundException;
+import com.lkss.sbproject.exceptions.CannotDeleteAccountException;
 import com.lkss.sbproject.exceptions.InsufficientBalanceException;
 import com.lkss.sbproject.exceptions.InvalidAmountException;
 
@@ -25,5 +26,10 @@ public class ApiExceptionHandler {
     @ExceptionHandler(AccountNotFoundException.class)
     public ResponseEntity<String> handleAccountNotFound(AccountNotFoundException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+
+    @ExceptionHandler(CannotDeleteAccountException.class)
+    public ResponseEntity<String> handleCannotDeleteAccount(CannotDeleteAccountException e) {
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).body(e.getMessage());
     }
 }

@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.lkss.sbproject.entities.Account;
 import com.lkss.sbproject.exceptions.AccountNotFoundException;
+import com.lkss.sbproject.exceptions.CannotDeleteAccountException;
 import com.lkss.sbproject.repositories.AccountRepository;
 
 @Service
@@ -18,10 +19,14 @@ public class AccountService {
         this.repository = repository;
     }
 
-    public Account createAccount(String holder) {
+    private void validateHolder(String holder) {
         if (holder == null || holder.isBlank()) {
             throw new IllegalArgumentException("Holder's name is obligatory");
         }
+    }
+
+    public Account createAccount(String holder) {
+        validateHolder(holder);
         return repository.save(new Account(holder));
     }
 
@@ -41,5 +46,14 @@ public class AccountService {
         Account account = findById(id);
         account.withdraw(amount);
         return repository.save(account);
+    }
+
+    @Transactional
+    public void removeById(Long id) {
+        Account account = findById(id);
+        if (account.getBalance().compareTo(BigDecimal.ZERO) > 0) {
+            throw new CannotDeleteAccountException(id, account.getBalance());
+        }
+        repository.delete(account);
     }
 }
