@@ -5,12 +5,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.lkss.sbproject.dto.AmountRequest;
 import com.lkss.sbproject.dto.CreateAccountRequest;
+import com.lkss.sbproject.dto.UserUpdateRequest;
 import com.lkss.sbproject.entities.Account;
 import com.lkss.sbproject.services.AccountService;
 
@@ -44,5 +46,10 @@ public class AccountController {
     @PostMapping("/{id}/withdraw")
     public ResponseEntity<Account> withdraw(@PathVariable Long id, @RequestBody AmountRequest request) {
         return ResponseEntity.ok(service.withdraw(id, request.amount()));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Account> updateAccount(@PathVariable Long id, @RequestBody UserUpdateRequest request) {
+        return ResponseEntity.ok(service.update(id, request));
     }
 }

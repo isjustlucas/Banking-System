@@ -49,4 +49,8 @@ public class Account {
         }
         balance = balance.subtract(amount);
     }
+
+    public void updateHolder(String holder) {
+        this.holder = holder;
+    }
 }
